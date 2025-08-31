@@ -25,12 +25,25 @@ public class LogProducer {
     }
 
     private String constructLog(Random random ) {
-        String[] levels = {"INFO", "WARN", "ERROR"};   // 70, 25, 5
-        String[] users = {"jimmy", "andy", "stephany"}; // 20, 30, 50
+        String[] levels = {"INFO", "INFO", "INFO", "WARN", "ERROR"};
+        String[] users = {"jimmy", "andy", "stephany"};
+        String[] messages = {
+                "User logged in",
+                "User logged out",
+                "User place an order",
+                "Payment action",
+                "Item added to cart",
+                "Item removed from cart"
+        };
+        String level = levels[random.nextInt(levels.length)];
+        String user = users[random.nextInt(users.length)];
+        String message = messages[random.nextInt(messages.length)];
+        long timestamp = System.currentTimeMillis();
 
+        String formattedTimestamp = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(new java.util.Date(timestamp));
 
+        return String.format("%s - %s - %s - %s", formattedTimestamp, level, user, message);
     }
-
 
 
     public void sendLogs(int logCount) {
@@ -45,27 +58,9 @@ public class LogProducer {
 
         try (KafkaProducer<String, String> producer = new KafkaProducer<>(kafkaProps)) {
             Random random = new Random();
-            String[] levels = {"INFO", "WARN", "ERROR", "DEBUG"};
-            String[] messages = {
-                "User logged in",
-                "User logged out",
-                "Payment successful",
-                "Payment failed",
-                "Item added to cart",
-                "Item removed from cart",
-                "Database connection timeout",
-                "Invalid user input"
-            };
 
             for (int i = 0; i < logCount; i++) {
-                String level = levels[random.nextInt(levels.length)];
-                String message = messages[random.nextInt(messages.length)];
-                long timestamp = System.currentTimeMillis();
-
-                // format timestamp
-                String formattedTimestamp = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(new java.util.Date(timestamp));
-                String log = String.format("%s - %s - %s - %d", formattedTimestamp, level, message, i);
-
+                String log = constructLog(random);
                 ProducerRecord<String, String> record = new ProducerRecord<>(topic, log);
                 producer.send(record);
                 System.out.println("Sent log: " + log);

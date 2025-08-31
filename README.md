@@ -7,11 +7,16 @@ $ docker-compose up
 
 3. 工程构建为： log-analysis-flink-1.0.jar
 
-4. 运行producer
+4. 运行 Producer
 $ java -cp target/log-analysis-flink-1.0.jar com.dec.kafka.LogProducer
 
-5. 
+5. 运行 Consumer
 
+$ java --add-opens=java.base/java.lang=ALL-UNNAMED \
+    --add-opens=java.base/java.nio=ALL-UNNAMED \
+    --add-opens=java.base/java.net=ALL-UNNAMED \
+    --add-opens=java.base/java.util=ALL-UNNAMED \
+    -jar target/log-analysis-flink-1.0.jar
 
 
 
