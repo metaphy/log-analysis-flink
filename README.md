@@ -1,3 +1,7 @@
+* Log Analysis Flink Application *
+
+![Architecture](./log-flink-architect.png)
+
 1. 首先使用方法，把下面镜像先拿到本地
 docker_pull bitnami/zookeeper:latest
 docker_pull bitnami/kafka:latest
