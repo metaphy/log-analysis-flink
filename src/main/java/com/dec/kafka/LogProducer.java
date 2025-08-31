@@ -30,7 +30,7 @@ public class LogProducer {
         String[] messages = {
                 "User logged in",
                 "User logged out",
-                "User place an order",
+                "User placed an order",
                 "Payment action",
                 "Item added to cart",
                 "Item removed from cart"
