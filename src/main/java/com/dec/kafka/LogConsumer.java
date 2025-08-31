@@ -56,7 +56,6 @@ public class LogConsumer {
                 .sum(1);
 
         errorCounts.print();
-
         env.execute("Kafka Log Consumer Job");
     }
 }

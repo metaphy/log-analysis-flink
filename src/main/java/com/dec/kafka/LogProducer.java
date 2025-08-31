@@ -63,8 +63,8 @@ public class LogProducer {
                 String log = constructLog(random);
                 ProducerRecord<String, String> record = new ProducerRecord<>(topic, log);
                 producer.send(record);
-                System.out.println("Sent log: " + log);
-                Thread.sleep(1000);
+                System.out.println(log);
+                Thread.sleep(3000);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -73,8 +73,6 @@ public class LogProducer {
             e.printStackTrace();
         }
     }
-
-
 
     public static void main(String[] args) {
         LogProducer producer = new LogProducer();
