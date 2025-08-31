@@ -21,4 +21,4 @@ $ docker-compose up --build
 
 
 mvn clean package
-./bin/flink run -c LogAnalysisJob target/flink-job.jar
+./bin/flink run -c com.dec.kafka.LogAnalysisJob target/flink-job.jar
