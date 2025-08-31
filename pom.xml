@@ -116,7 +116,7 @@
                             </filters>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>com.example.Main</mainClass>
+                                    <mainClass>com.dec.kafka.LogProducer</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>

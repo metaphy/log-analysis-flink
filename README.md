@@ -1,20 +1,17 @@
 1. 首先使用方法，把下面镜像先拿到本地
-bitnami/zookeeper:latest
-bitnami/kafka:latest
-python:3.9
-
-2. 基于本地的python镜像制作 log-producer 
-
-$ cd log-producer
-$ docker build -t log-producer:latest .
-
-
+docker_pull bitnami/zookeeper:latest
+docker_pull bitnami/kafka:latest
+ 
 2. 启动 Kafka
+$ docker-compose up 
 
+3. 工程构建为： log-analysis-flink-1.0.jar
 
-$ docker-compose up --build
+4. 运行producer
+$ java -cp target/log-analysis-flink-1.0.jar com.dec.kafka.LogProducer
 
-3. 
+5. 
+
 
 
 
