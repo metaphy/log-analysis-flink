@@ -49,8 +49,8 @@ public class LogConsumer {
         DataStream<String> kafkaStream = env.fromSource(source, WatermarkStrategy.noWatermarks(), "Kafka Source");
 
         DataStream<Tuple2<String, Integer>> errorCounts = kafkaStream
-                .filter((FilterFunction<String>) log -> log.contains(" - ERROR - "))
-                .map((MapFunction<String, Tuple2<String, Integer>>) value -> new Tuple2<>("ERROR", 1))
+                .filter(log -> log.contains(" - ERROR - "))
+                .map(value -> new Tuple2<>("ERROR", 1))
                 .returns(Types.TUPLE(Types.STRING, Types.INT))
                 .windowAll(TumblingProcessingTimeWindows.of(Time.minutes(1)))
                 .sum(1);

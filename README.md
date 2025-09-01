@@ -3,8 +3,8 @@
 ![Architecture](./log-flink-architect.png)
 
 1. 首先使用方法，把下面镜像先拿到本地
-docker_pull bitnami/zookeeper:latest
-docker_pull bitnami/kafka:latest
+docker_pull bitnami/zookeeper:3.9
+docker_pull bitnami/kafka:3.5.0
  
 2. 启动 Kafka
 $ docker-compose up 
